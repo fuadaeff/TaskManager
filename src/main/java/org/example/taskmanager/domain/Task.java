@@ -1,5 +1,6 @@
 package org.example.taskmanager.domain;
 import jakarta.persistence.*;
+import org.example.taskmanager.exception.InvalidStatusTransitionException;
 
 import java.time.Instant;
 import java.time.LocalDate;
