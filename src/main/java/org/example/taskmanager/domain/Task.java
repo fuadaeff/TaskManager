@@ -113,7 +113,7 @@ public class Task {
     public boolean equals(Object o) {
         if(this == o) return true;
         if(!(o instanceof Task other)) return false;
-        return id != null && id.equals(other.id);
+        return id != null && id.equals(other.getId());
     }
 
     @Override
