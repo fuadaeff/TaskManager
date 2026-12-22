@@ -10,9 +10,9 @@ import java.time.LocalDate;
 
 @Component
 public class TaskMapper {
-    private final Clock clock;
+    public final Clock clock;
 
-    private TaskMapper(Clock clock) {
+    public TaskMapper(Clock clock) {
         this.clock = clock;
     }
 

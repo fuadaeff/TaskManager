@@ -37,7 +37,7 @@ import java.net.URI;
 import java.time.LocalDate;
 
 @RestController
-@RequestMapping("/api/tasks")
+@RequestMapping("/api/v1/tasks")
 @Tag(name = "Tasks", description = "Create, read, update and delete tasks")
 public class TaskController {
 

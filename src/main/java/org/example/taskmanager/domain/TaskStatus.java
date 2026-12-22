@@ -7,13 +7,13 @@ public enum TaskStatus {
    TODO {
       @Override
       public Set<TaskStatus> allowedTransitions() {
-         return EnumSet.of(IN_PROGRESS,CANCELED);
+         return EnumSet.of(IN_PROGRESS, CANCELLED);
       }
    },
    IN_PROGRESS {
       @Override
       public Set<TaskStatus> allowedTransitions() {
-         return EnumSet.of(TODO,DONE,CANCELED);
+         return EnumSet.of(TODO,DONE, CANCELLED);
       }
    },
    DONE {
@@ -22,7 +22,7 @@ public enum TaskStatus {
          return EnumSet.noneOf(TaskStatus.class);
       }
    },
-   CANCELED {
+   CANCELLED {
       @Override
       public Set<TaskStatus> allowedTransitions() {
          return EnumSet.noneOf(TaskStatus.class);
