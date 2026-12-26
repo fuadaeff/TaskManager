@@ -44,7 +44,7 @@ class TaskControllerTest {
 
     private static TaskResponse sampleResponse(TaskStatus status) {
         Instant now = Instant.parse("2026-01-10T10:00:00Z");
-        return new TaskResponse(1L, "Learn Spring", null, status, TaskPriority.HIGH, null, false, now, now);
+        return new TaskResponse(1L, "Learn Spring", null, status, TaskPriority.HIGH, null, false, now, now, 0L);
     }
 
     @Test

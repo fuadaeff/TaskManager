@@ -7,15 +7,18 @@ import org.example.taskmanager.mapper.TaskMapper;
 import org.example.taskmanager.repository.TaskRepository;
 import org.example.taskmanager.repository.TaskSpecifications;
 import org.springframework.data.domain.Pageable;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Objects;
+
 @Service
-@Transactional(readOnly=true)
+@Transactional(readOnly = true)
 public class TaskServiceImp implements TaskService {
 
-    private TaskRepository taskRepository;
-    private TaskMapper taskMapper;
+    private final TaskRepository taskRepository;
+    private final TaskMapper taskMapper;
 
     public TaskServiceImp(TaskRepository taskRepository, TaskMapper taskMapper) {
         this.taskRepository = taskRepository;
@@ -38,7 +41,7 @@ public class TaskServiceImp implements TaskService {
     public PageResponse<TaskResponse> findAll(TaskFilter filter, Pageable pageable) {
         TaskFilter safeFilter = filter != null ? filter : TaskFilter.empty();
         return PageResponse.from(
-                taskRepository.findAll(TaskSpecifications.fromFilter(safeFilter),pageable),
+                taskRepository.findAll(TaskSpecifications.fromFilter(safeFilter), pageable),
                 taskMapper::toResponse
         );
     }
@@ -47,7 +50,11 @@ public class TaskServiceImp implements TaskService {
     @Transactional
     public TaskResponse update(Long id, TaskUpdateRequest request) {
         Task task = findTaskOrThrow(id);
+        if (!Objects.equals(task.getVersion(), request.version())) {
+            throw new ObjectOptimisticLockingFailureException(Task.class, id);
+        }
         task.updateDetails(request.title().trim(), request.description(), request.priority(), request.dueDate());
+        taskRepository.flush();
         return taskMapper.toResponse(task);
     }
 
@@ -56,6 +63,7 @@ public class TaskServiceImp implements TaskService {
     public TaskResponse changeStatus(Long id, TaskStatusUpdateRequest request) {
         Task task = findTaskOrThrow(id);
         task.changeStatus(request.status());
+        taskRepository.flush();
         return taskMapper.toResponse(task);
     }
 
@@ -70,5 +78,4 @@ public class TaskServiceImp implements TaskService {
         return taskRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Task", id));
     }
-
 }

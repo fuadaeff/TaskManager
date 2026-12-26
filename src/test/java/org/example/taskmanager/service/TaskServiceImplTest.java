@@ -59,6 +59,7 @@ class TaskServiceImplTest {
     private static Task taskWithId(Long id, TaskStatus status) {
         Task task = Task.builder().title("Task " + id).status(status).priority(TaskPriority.HIGH).build();
         ReflectionTestUtils.setField(task, "id", id);
+        ReflectionTestUtils.setField(task, "version", 0L);
         return task;
     }
 
@@ -121,7 +122,7 @@ class TaskServiceImplTest {
         when(taskRepository.findById(1L)).thenReturn(Optional.of(task));
 
         TaskResponse response = taskService.update(1L,
-                new TaskUpdateRequest("New title", "New desc", TaskPriority.LOW, null));
+                new TaskUpdateRequest("New title", "New desc", TaskPriority.LOW, null, 0L));
 
         assertThat(response.title()).isEqualTo("New title");
         assertThat(response.priority()).isEqualTo(TaskPriority.LOW);

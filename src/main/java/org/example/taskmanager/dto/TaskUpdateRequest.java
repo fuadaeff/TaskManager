@@ -18,6 +18,9 @@ public record TaskUpdateRequest(
         @NotNull(message = "Priority is required")
         TaskPriority priority,
 
-        LocalDate dueDate
+        LocalDate dueDate,
+
+        @NotNull(message = "Version is required")
+        Long version
 ) {
 }

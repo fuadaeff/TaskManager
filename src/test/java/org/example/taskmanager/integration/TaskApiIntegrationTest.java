@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class TaskApiIntegrationTest {
+class   TaskApiIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -60,7 +60,7 @@ class TaskApiIntegrationTest {
         mockMvc.perform(put("/api/v1/tasks/{id}", id)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"title": "Prepare CV and cover letter", "priority": "MEDIUM"}
+                                {"title": "Prepare CV and cover letter", "priority": "MEDIUM", "version": 0}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.title").value("Prepare CV and cover letter"));

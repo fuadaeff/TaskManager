@@ -35,7 +35,8 @@ public class TaskMapper {
                 task.getDueDate(),
                 isOverdue(task),
                 task.getCreatedAt(),
-                task.getUpdatedAt()
+                task.getUpdatedAt(),
+                task.getVersion()
         );
     }
 
